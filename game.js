@@ -130,7 +130,7 @@ function formatTime(sec) {
 }
 
 function calcScore(moves) {
-  return Math.max(1000, 10000 - moves * 120);
+  return Math.max(1000, 10000 - moves * 50);
 }
 
 function resetRegisterButton() {
@@ -163,6 +163,7 @@ function startGame() {
   totalMoves = 0;
   elapsedSeconds = 0;
   finalScore = 0;
+
   gameFinished = false;
   isClearingStage = false;
   selectedCup = null;
@@ -437,18 +438,18 @@ function finishGame() {
   elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
   finalScore = calcScore(totalMoves);
 
-  let title = "ドリンクバー主任";
-  let comment = "補充も整理もおまかせ！";
-  let image = "result_normal.png";
+  let title = "見習い店員";
+  let comment = "まずは仕分けから！";
+  let image = "result_bad.png";
 
-  if (finalScore >= 8500) {
+  if (totalMoves <= 28) {
     title = "伝説の補充係";
     comment = "もはやシロップの支配者！";
     image = "result_good.png";
-  } else if (finalScore < 6000) {
-    title = "見習い店員";
-    comment = "まずは仕分けから！";
-    image = "result_bad.png";
+  } else if (totalMoves <= 40) {
+    title = "ドリンクバー主任";
+    comment = "補充も整理もおまかせ！";
+    image = "result_normal.png";
   }
 
   resultTitle.textContent = title;
