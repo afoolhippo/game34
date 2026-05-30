@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>ドリンクまぜまぜ事件</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+
+    <section id="titleScreen" class="screen active">
+      <div class="title-wrap">
+        <img
+          src="title.png"
+          alt="ドリンクまぜまぜ事件"
+          class="title-image"
+          id="titleImage"
+        >
+
+        <div class="rule-box">
+          <p>ドリンクバーで大事件！</p>
+          <p>まざったジュースを</p>
+          <p>同じ色ごとに整理しよう！</p>
+        </div>
+
+        <button id="startBtn" class="main-btn">
+          タップして開店！
+        </button>
+      </div>
+    </section>
+
+    <section id="stageIntroScreen" class="screen">
+      <div class="stage-intro-box">
+        <div id="stageLabel" class="stage-label">ステージ 1</div>
+        <div id="stageName" class="stage-name">うっかり新人</div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <button id="backTitleBtn" class="top-title-btn">
+        タイトルへ戻る
+      </button>
+
+      <div class="game-header">
+        <div><span id="currentStageText">ステージ 1</span></div>
+        <div>時間 <span id="timeText">00:00</span></div>
+        <div>手数 <span id="moveText">0</span></div>
+      </div>
+
+      <canvas id="gameCanvas" width="360" height="520"></canvas>
+
+      <div id="stageClearPopup" class="stage-clear-popup">
+        クリア！
+      </div>
+
+      <div class="hint-text">
+        コップを選んで、移したいコップをタップ
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-wrap">
+        <h1 id="resultTitle" class="result-title">
+          ドリンクバー主任
+        </h1>
+
+        <img
+          id="resultImage"
+          src="result_normal.png"
+          alt="結果画像"
+          class="result-image"
+        >
+
+        <div class="result-score-box">
+          <p id="resultComment">補充も整理もおまかせ！</p>
+          <p>スコア：<span id="resultScore">0</span>点</p>
+          <p>手数：<span id="resultMoves">0</span></p>
+          <p>経過時間：<span id="resultTime">00:00</span></p>
+        </div>
+
+        <div id="resultButtons" class="result-buttons hidden">
+          <button id="shareBtn" class="result-btn">
+            Xでシェア
+          </button>
+          <button id="registerBtn" class="result-btn">
+            記録を登録
+          </button>
+          <button id="retryBtn" class="result-btn">
+            もう1回遊ぶ
+          </button>
+          <button id="homeBtn" class="result-btn">
+            カバゲーセンへ
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <audio id="bgm" src="bgm.mp3" preload="auto" loop></audio>
+  <audio id="sePour" src="se_pour.mp3" preload="auto"></audio>
+  <audio id="seBack" src="se_back.mp3" preload="auto"></audio>
+  <audio id="seClear" src="clear.mp3" preload="auto"></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="game.js?v=20260531-1"></script>
+</body>
+</html>
