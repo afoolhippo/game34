@@ -33,10 +33,7 @@ const stageClearPopup = document.getElementById("stageClearPopup");
 
 const resultTitle = document.getElementById("resultTitle");
 const resultImage = document.getElementById("resultImage");
-const resultComment = document.getElementById("resultComment");
 const resultScore = document.getElementById("resultScore");
-const resultTime = document.getElementById("resultTime");
-const resultMoves = document.getElementById("resultMoves");
 const resultButtons = document.getElementById("resultButtons");
 
 const shareBtn = document.getElementById("shareBtn");
@@ -102,7 +99,6 @@ function showScreen(screen) {
 
 function playSe(audio, volume = 0.5) {
   if (!audio) return;
-
   audio.currentTime = 0;
   audio.volume = volume;
   audio.play().catch(() => {});
@@ -110,14 +106,12 @@ function playSe(audio, volume = 0.5) {
 
 function playBgm() {
   if (!bgm) return;
-
   bgm.volume = 0.35;
   bgm.play().catch(() => {});
 }
 
 function stopBgm() {
   if (!bgm) return;
-
   bgm.pause();
   bgm.currentTime = 0;
 }
@@ -125,26 +119,24 @@ function stopBgm() {
 function formatTime(sec) {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
-
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+// 手数だけでスコアを決定。
+// 28手なら804点。時間はスコアに影響しない。
 function calcScore(moves) {
-  return Math.max(1000, 10000 - moves * 50);
+  return Math.max(100, 1000 - moves * 7);
 }
 
 function resetRegisterButton() {
   scoreRegistered = false;
-
   if (!registerBtn) return;
-
   registerBtn.disabled = false;
   registerBtn.textContent = "記録を登録";
 }
 
 function showResultButtonsLater() {
   resultButtons.classList.add("hidden");
-
   setTimeout(() => {
     resultButtons.classList.remove("hidden");
   }, 1500);
@@ -152,18 +144,13 @@ function showResultButtonsLater() {
 
 function startGame() {
   stopBgm();
-
-  if (bgm) {
-    bgm.currentTime = 0;
-  }
-
+  if (bgm) bgm.currentTime = 0;
   playBgm();
 
   currentStage = 0;
   totalMoves = 0;
   elapsedSeconds = 0;
   finalScore = 0;
-
   gameFinished = false;
   isClearingStage = false;
   selectedCup = null;
@@ -245,7 +232,6 @@ function generateSolvableCups(colors, cupCount) {
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
 }
@@ -322,9 +308,7 @@ function handleCanvasTap(e) {
     draw();
 
     setTimeout(() => {
-      if (isSolved()) {
-        clearStage();
-      }
+      if (isSolved()) clearStage();
     }, 180);
 
   } else {
@@ -344,11 +328,8 @@ function getTopGroupCount(cup) {
   let count = 0;
 
   for (let i = cup.length - 1; i >= 0; i--) {
-    if (cup[i] === top) {
-      count++;
-    } else {
-      break;
-    }
+    if (cup[i] === top) count++;
+    else break;
   }
 
   return count;
@@ -386,7 +367,6 @@ function isSolved() {
   return cups.every(cup => {
     if (cup.length === 0) return true;
     if (cup.length !== CUP_CAPACITY) return false;
-
     return cup.every(color => color === cup[0]);
   });
 }
@@ -395,7 +375,6 @@ function isAlreadySolved(checkCups) {
   return checkCups.every(cup => {
     if (cup.length === 0) return true;
     if (cup.length !== CUP_CAPACITY) return false;
-
     return cup.every(color => color === cup[0]);
   });
 }
@@ -438,26 +417,20 @@ function finishGame() {
   elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
   finalScore = calcScore(totalMoves);
 
-  let title = "見習い店員";
-  let comment = "まずは仕分けから！";
+  let title = "ドリンク見習い";
   let image = "result_bad.png";
 
-  if (totalMoves <= 28) {
-    title = "伝説の補充係";
-    comment = "もはやシロップの支配者！";
+  if (finalScore >= 800) {
+    title = "ドリンクマスター";
     image = "result_good.png";
-  } else if (totalMoves <= 40) {
-    title = "ドリンクバー主任";
-    comment = "補充も整理もおまかせ！";
+  } else if (finalScore >= 700) {
+    title = "ドリンク主任";
     image = "result_normal.png";
   }
 
   resultTitle.textContent = title;
-  resultComment.textContent = comment;
   resultImage.src = image;
   resultScore.textContent = finalScore;
-  resultMoves.textContent = totalMoves;
-  resultTime.textContent = formatTime(elapsedSeconds);
 
   resetRegisterButton();
 
@@ -471,7 +444,7 @@ function shareX() {
 
 ${resultTitle.textContent}
 
-${totalMoves}手
+${finalScore}点
 
 無料ブラウザゲーム
 「ドリンクまぜまぜ事件」
@@ -562,7 +535,6 @@ function backToTitle() {
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-
   drawBackground();
 
   const positions = getCupPositions(cups.length);
@@ -593,33 +565,18 @@ function getCupPositions(count) {
   const positions = [];
 
   if (count === 5) {
-    [70, 153, 236].forEach(x => {
-      positions.push({ x, y: 78 });
-    });
-
-    [112, 194].forEach(x => {
-      positions.push({ x, y: 292 });
-    });
+    [70, 153, 236].forEach(x => positions.push({ x, y: 78 }));
+    [112, 194].forEach(x => positions.push({ x, y: 292 }));
   }
 
   if (count === 6) {
-    [58, 153, 248].forEach(x => {
-      positions.push({ x, y: 78 });
-    });
-
-    [58, 153, 248].forEach(x => {
-      positions.push({ x, y: 292 });
-    });
+    [58, 153, 248].forEach(x => positions.push({ x, y: 78 }));
+    [58, 153, 248].forEach(x => positions.push({ x, y: 292 }));
   }
 
   if (count === 7) {
-    [40, 118, 196, 274].forEach(x => {
-      positions.push({ x, y: 78 });
-    });
-
-    [80, 178, 276].forEach(x => {
-      positions.push({ x, y: 292 });
-    });
+    [40, 118, 196, 274].forEach(x => positions.push({ x, y: 78 }));
+    [80, 178, 276].forEach(x => positions.push({ x, y: 292 }));
   }
 
   return positions;
